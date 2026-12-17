@@ -15,7 +15,6 @@ if(OpenMP_Fortran_FOUND)
 endif()
 target_sources(ACCESS3_cmeps PRIVATE
   CMEPS/cesm/share_wrappers/wtracers_mod.F90
-  CMEPS/cesm/flux_atmocn/shr_flux_mod.F90
   CMEPS/cesm/flux_atmocn/flux_atmocn_COARE_mod.F90
   CMEPS/cesm/flux_atmocn/flux_atmocn_Diurnal_mod.F90
   CMEPS/cesm/flux_atmocn/flux_atmocn_Large.F90
@@ -58,6 +57,9 @@ target_sources(ACCESS3_cmeps PRIVATE
   CMEPS/mediator/med_phases_post_wav_mod.F90
   CMEPS/mediator/med_field_info_mod.F90
   CMEPS/mediator/med_phases_scalefluxes_mod.F90
+  CMEPS/mediator/med_enthalpy_mod.F90
+  CMEPS/mediator/med_global_sums_mod.F90
+  CMEPS/mediator/med_ufs_trace_wrapper.F90
 )
 
 ## NUOPC cap share
@@ -68,10 +70,8 @@ target_link_libraries(ACCESS3_nuopc_cap_share
   PRIVATE Access3::share
 )
 target_sources(ACCESS3_nuopc_cap_share PRIVATE
-  CMEPS/cesm/nuopc_cap_share/driver_pio_mod.F90
-  CMEPS/cesm/nuopc_cap_share/esm_utils_mod.F90
-  CMEPS/cesm/nuopc_cap_share/glc_elevclass_mod.F90
-  CMEPS/cesm/nuopc_cap_share/shr_lnd2rof_tracers_mod.F90
+  CMEPS/cesm/driver/driver_pio_mod.F90
+  CMEPS/cesm/driver/esm_utils_mod.F90
 )
 
 
