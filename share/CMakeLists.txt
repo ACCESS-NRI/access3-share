@@ -8,9 +8,9 @@ find_program(GENF90 genf90.pl PATHS ${CMAKE_CURRENT_SOURCE_DIR}/genf90 REQUIRED)
 
 # Use genf90.pl to generate .F90 source files from .F90.in template files
 set(GENF90_TEMPLATES
-  CESM_share/src/shr_assert_mod.F90.in 
-  CESM_share/src/shr_frz_mod.F90.in 
-  CESM_share/src/shr_infnan_mod.F90.in
+  CESM_share/src/util/shr_assert_mod.F90.in 
+  CESM_share/src/science/shr_frz_mod.F90.in 
+  CESM_share/src/util/shr_infnan_mod.F90.in
 )
 set(GENF90_SOURCES)
 foreach(f IN LISTS GENF90_TEMPLATES)
@@ -60,28 +60,33 @@ target_sources(share PRIVATE
 
   # Modules shared among several components
   CESM_share/include/shr_assert.h
-  CESM_share/src/nuopc_shr_methods.F90
-  CESM_share/src/shr_abort_mod.F90
-  CESM_share/src/shr_cal_mod.F90
-  CESM_share/src/shr_const_mod.F90
-  CESM_share/src/shr_file_mod.F90
-  CESM_share/src/shr_kind_mod.F90
-  CESM_share/src/shr_log_mod.F90
-  CESM_share/src/shr_mem_mod.F90
-  CESM_share/src/shr_mpi_mod.F90
-  CESM_share/src/shr_nl_mod.F90
-  CESM_share/src/shr_orb_mod.F90
-  CESM_share/src/shr_pio_mod.F90
-  CESM_share/src/shr_precip_mod.F90
-  CESM_share/src/shr_reprosum_mod.F90
-  CESM_share/src/shr_reprosumx86.c
-  CESM_share/src/shr_strconvert_mod.F90
-  CESM_share/src/shr_string_mod.F90
-  CESM_share/src/shr_sys_mod.F90
-  CESM_share/src/shr_timer_mod.F90
-  CESM_share/src/shr_wv_sat_mod.F90
-  CESM_share/src/water_isotopes/water_isotopes.F90
-  CESM_share/src/water_isotopes/shr_wtracers_mod.F90
+  CESM_share/src/util/nuopc_shr_methods.F90
+  CESM_share/src/util/shr_abort_mod.F90
+  CESM_share/src/util/shr_cal_mod.F90
+  CESM_share/src/const/shr_const_mod.F90
+  CESM_share/src/util/shr_file_mod.F90
+  CESM_share/src/const/shr_kind_mod.F90
+  CESM_share/src/util/shr_log_mod.F90
+  CESM_share/src/util/shr_mem_mod.F90
+  CESM_share/src/util/shr_mpi_mod.F90
+  CESM_share/src/util/shr_nl_mod.F90
+  CESM_share/src/science/shr_orb_mod.F90
+  CESM_share/src/util/shr_pio_mod.F90
+  CESM_share/src/science/shr_precip_mod.F90
+  CESM_share/src/util/shr_reprosum_mod.F90
+  CESM_share/src/util/shr_reprosumx86.c
+  CESM_share/src/util/shr_strconvert_mod.F90
+  CESM_share/src/util/shr_string_mod.F90
+  CESM_share/src/util/shr_sys_mod.F90
+  CESM_share/src/util/shr_timer_mod.F90
+  CESM_share/src/science/shr_wv_sat_mod.F90
+  CESM_share/src/science/water_isotopes.F90
+  CESM_share/src/coupling/shr_wtracers_mod.F90
+  CESM_share/src/const/shr_water_species_mod.F90
+  # Moved from CMEPS (cesm/flux_atmocn, cesm/nuopc_cap_share) in share1.1.23 / cmeps1.1.78
+  CESM_share/src/science/shr_flux_mod.F90
+  CESM_share/src/coupling/glc_elevclass_mod.F90
+  CESM_share/src/coupling/shr_lnd2rof_tracers_mod.F90
 
   # The following file is a stub.
   CESM_share/src/stubs/access3/mct_mod.F90
@@ -89,7 +94,7 @@ target_sources(share PRIVATE
 
 if(CMAKE_Fortran_COMPILER_ID MATCHES "Intel")
   # CESM reduces the precision and increases speed for the following file
-  set_source_files_properties(CESM_share/src/shr_wv_sat_mod.F90 PROPERTIES COMPILE_FLAGS "-fimf-precision=low -fp-model fast")
+  set_source_files_properties(CESM_share/src/science/shr_wv_sat_mod.F90 PROPERTIES COMPILE_FLAGS "-fimf-precision=low -fp-model fast")
 endif()
 
 ## GPTL timing library
